@@ -1,0 +1,56 @@
+lab 2 
+z1
+#!/bin/bash
+
+
+echo -n "Podaj nazwê: "
+
+read ZMIENNA
+
+
+if [ ! -e "$ZMIENNA" ]; then
+
+    echo "plik nie istnieje"
+
+elif [ -d "$ZMIENNA" ]; then
+
+    echo "plik istnieje i jest katalogiem"
+
+elif [ -f "$ZMIENNA" ]; then
+    
+	echo "plik istnieje i jest plikiem zwyk³ym"
+
+fi
+
+z2
+
+#!/bin/bash
+
+
+echo -n "Podaj nazwê: "
+
+read NAZWA
+
+
+if [ -e "$NAZWA" ] && [ -f "$NAZWA" ] && [ ! -d "$NAZWA" ] && [ -r "$NAZWA" ]; then
+    cat "$NAZWA"
+
+fi
+
+z3
+
+#!/bin/bash
+
+
+echo -n "Podaj nazwê pliku: "
+
+read PLIK
+
+
+if [ -f "$PLIK" ] && [ -x "$PLIK" ]; then
+
+    ./"$PLIK"
+
+    echo $?
+
+fi
